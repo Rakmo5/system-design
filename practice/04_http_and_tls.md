@@ -17,8 +17,8 @@ Fill in the table below:
 | :--- | :--- | :--- | :--- |
 | **Underlying Transport Protocol** | TCP| TCP| QUIC|
 | **Multiplexing Supported?** |No | YES|YES |
-| **HTTP Head-of-Line (HOL) Blocking?** | Faced| Faced| resolved via qpack|
-| **TCP Head-of-Line (HOL) Blocking?** |Faced | resolved via multiplexing| resolved |
+| **HTTP Head-of-Line (HOL) Blocking?** | Faced| resolved( multiplexing)| resolved (qpack, quic stream)|
+| **TCP Head-of-Line (HOL) Blocking?** |Faced | faced (due to single tcp streaming)| resolved (via quic) |
 | **Header Format / Compression** | None| Hpack(85-95%)| QPACK|
 
 ---
@@ -55,7 +55,7 @@ handle network changes well
 *Your answer:*
 > 
 In http1.1 their was no multiplexing , each resourse needed was obtained by TCP handshake , it was like request , ack , receive and close
-http 2 introduced the mutiplexing for TCP , ie tcp connection remained open till the like website is closed resolving the bottel neck of the transport layer , but still their was the bottle neck at application layer as TCP handle packets monolitically and needs retransmission for lost packets
+http 2 introduced the mutiplexing for TCP , ie tcp connection remained open till the like website is closed resolving the bottel neck of the application layer , but still their was the bottle neck at transport layer as TCP handle packets monolitically and needs retransmission for lost packets
 thus http 3 was introduced which used Quic (UDP based) which fixed this bottle neck 
 
 ---
