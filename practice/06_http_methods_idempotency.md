@@ -40,7 +40,7 @@ Design clean REST endpoints (Method + Path + Expected Status Code) for:
 `Delete /api/v1/user/cart/12 ->204 No content`
 
 5. Submit payment & place order:
-`Put /api/v1/user/order -> 201 Created `
+`Post /api/v1/user/order -> 201 Created `
 ---
 
 ---
