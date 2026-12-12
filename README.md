@@ -3,7 +3,7 @@
 Welcome to my personal **System Design & Distributed Systems** learning repository! This repo contains a comprehensive, 40-module structured path designed for SDE placement interviews, technical drives, and scalable backend architecture mastery.
 
 <p align="left">
-  <img src="https://img.shields.io/badge/System%20Design-7%20%2F%2040%20Completed-red?style=for-the-badge&logo=youtube" alt="Modules Completed">
+  <img src="https://img.shields.io/badge/System%20Design-8%20%2F%2040%20Completed-red?style=for-the-badge&logo=youtube" alt="Modules Completed">
   <img src="https://img.shields.io/badge/Track-SDE%20Placement-blue?style=for-the-badge" alt="Track">
   <img src="https://img.shields.io/badge/Focus-REST%20%7C%20SQL%20%7C%20HLD%20%7C%20LLD-orange?style=for-the-badge" alt="Focus">
 </p>
@@ -20,12 +20,12 @@ Track my interactive progress through the 5 phases of System Design below:
 
 | Phase | Modules Completed | Progress Percentage | Status |
 | :--- | :---: | :---: | :---: |
-| **Phase 1** | 7 / 8 | 87.5% | 🟢 Active |
+| **Phase 1** | 8 / 8 | 100.0% | 🏆 Completed |
 | **Phase 2** | 0 / 10 | 0.0% | ⚪ Not Started |
 | **Phase 3** | 0 / 10 | 0.0% | ⚪ Not Started |
 | **Phase 4** | 0 / 6 | 0.0% | ⚪ Not Started |
 | **Phase 5** | 0 / 6 | 0.0% | ⚪ Not Started |
-| **TOTAL** | **7 / 40** | **17.5%** | **🧠 Engineering Grind** |
+| **TOTAL** | **8 / 40** | **20.0%** | **🧠 Engineering Grind** |
 
 > 📱 **1-Tap Interactive Mobile Checklist**: You can directly tap & check off completed lessons on your phone here:  
 > 👉 [**Open Interactive Checkbox Issue #1**](https://github.com/Rakmo5/system-design/issues/1)
@@ -36,16 +36,16 @@ Track my interactive progress through the 5 phases of System Design below:
 
 > **📱 Mobile Dashboard**: Watch your current video lesson and review the key concept flashcards straight from your phone!
 
-### **Lesson #8: [WebSockets vs Long Polling vs Server-Sent Events (SSE) vs WebRTC](https://www.youtube.com/watch?v=1BfCnjr_Vjg)**
-* **Phase:** `Phase 1` | **Category:** `Real-Time Protocols`
-* **Core Concepts:** `Full-duplex bidirectional communication, Server-Sent Events for one-way streams, WebRTC for P2P audio/video`
+### **Lesson #9: [Relational Databases (SQL / RDBMS) Architecture](https://www.youtube.com/watch?v=zsjvFFKOm3c)**
+* **Phase:** `Phase 2` | **Category:** `Databases`
+* **Core Concepts:** `PostgreSQL/MySQL storage engines, Tables, Foreign Keys, Schema integrity constraints`
 
 #### 🎥 Video Resources
-* ▶️ **Primary Video Resource:** [Watch Lesson #8 Video](https://www.youtube.com/watch?v=1BfCnjr_Vjg)
-* 💡 **Supplementary Visual Guide:** [Watch Supplementary Deep-Dive](https://www.youtube.com/watch?v=X_DdIXrmWOo)
+* ▶️ **Primary Video Resource:** [Watch Lesson #9 Video](https://www.youtube.com/watch?v=zsjvFFKOm3c)
+* 💡 **Supplementary Visual Guide:** [Watch Supplementary Deep-Dive](https://www.youtube.com/watch?v=ztHopE5Wnpc)
 
 #### 🛠️ Hands-On Practice Task
-> **Assignment:** Select the optimal protocol for: (1) WhatsApp Chat, (2) Stock Ticker, (3) Live Video Call
+> **Assignment:** Design a normalized relational schema for a Food Delivery App (Users, Restaurants, Orders)
 
 ---
 
@@ -66,7 +66,7 @@ system-design/
 
 
 <details>
-<summary><b>🌐 Phase 1: Web, Networking & REST API Fundamentals (Lessons 1–8) (7/8 Completed)</b></summary>
+<summary><b>🌐 Phase 1: Web, Networking & REST API Fundamentals (Lessons 1–8) (8/8 Completed)</b></summary>
 <br>
 
 | No. | Module Name | Key Concepts | Video Link | Practice Task | Checkbox Status |
@@ -78,7 +78,7 @@ system-design/
 | 5 | REST Architecture & 6 Guiding Constraints | `Statelessness, Client-Server separation, Cacheability, Uniform Interface, Layered System, Code-on-Demand` | [Watch Video](https://www.youtube.com/watch?v=-mN3VyJuCjM) | Explain why statelessness in REST makes horizontal backend scaling much easier | `[x]` ✅ Completed |
 | 6 | HTTP Methods & Idempotency Deep Dive (GET, POST, PUT, PATCH, DELETE) | `Safe vs Idempotent methods. Why PUT is idempotent but POST is not. Handling double-payment submissions` | [Watch Video](https://www.youtube.com/watch?v=tkfVQK6UxDI) | Design REST endpoints for an E-Commerce Cart & Checkout order flow with correct methods | `[x]` ✅ Completed |
 | 7 | HTTP Status Codes & API Error Handling (2xx, 3xx, 4xx, 5xx) | `200 OK, 201 Created, 204 No Content, 301 vs 302, 400, 401 vs 403, 404, 429, 500, 502 Bad Gateway, 504` | [Watch Video](https://www.youtube.com/watch?v=wJa5CTIFj7U) | Flashcard drill: Explain the difference between 401 Unauthorized and 403 Forbidden with examples | `[x]` ✅ Completed |
-| 8 | WebSockets vs Long Polling vs Server-Sent Events (SSE) vs WebRTC | `Full-duplex bidirectional communication, Server-Sent Events for one-way streams, WebRTC for P2P audio/video` | [Watch Video](https://www.youtube.com/watch?v=1BfCnjr_Vjg) | Select the optimal protocol for: (1) WhatsApp Chat, (2) Stock Ticker, (3) Live Video Call | `[ ]` ⚪ Not Started |
+| 8 | WebSockets vs Long Polling vs Server-Sent Events (SSE) vs WebRTC | `Full-duplex bidirectional communication, Server-Sent Events for one-way streams, WebRTC for P2P audio/video` | [Watch Video](https://www.youtube.com/watch?v=1BfCnjr_Vjg) | Select the optimal protocol for: (1) WhatsApp Chat, (2) Stock Ticker, (3) Live Video Call | `[x]` ✅ Completed |
 
 </details>
 
