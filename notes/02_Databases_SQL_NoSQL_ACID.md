@@ -53,3 +53,16 @@ Imagine Transferring \$100 from Account A to Account B:
 2. **Database Sharding (Horizontal Partitioning)**:
    * Splitting rows across multiple physical database instances using a **Shard Key** (e.g. `hash(user_id) % num_shards`).
    * Allows databases to scale horizontally to petabytes of data.
+
+---
+
+## 5. Production Database & Storage Essentials
+
+1. **Connection Pooling (e.g., PgBouncer / SQLAlchemy Pool)**:
+   * Opening a new TCP + TLS + PostgreSQL backend process per HTTP request is slow and exhausts `max_connections` (often 100–200) under load.
+   * **Solution:** Maintain a warm pool of reusable connections (`pool_size=20`), or place **PgBouncer** in front of Postgres to multiplex thousands of app requests onto dozens of real DB connections.
+2. **Object Storage (Amazon S3) vs. Database BLOBs**:
+   * **Rule:** Never store large files (restaurant photos, PDFs, videos) directly in PostgreSQL `BYTEA` columns—it bloats backups and destroys cache hit rates.
+   * **Solution:** Upload binaries to **S3** (via **Presigned URLs** directly from client $\to$ S3) and store only the lightweight `s3_url` string in Postgres, fronted by a **CDN** (CloudFront).
+3. **Backups & Point-in-Time Recovery (PITR)**:
+   * **Daily Snapshots + WAL Archiving:** Full DB snapshot every night + continuously shipping Write-Ahead Log (WAL) segments to S3 lets you restore to *any exact second* before an accidental `DROP TABLE`.

@@ -53,8 +53,9 @@ Track my interactive progress through the 5 phases of System Design below:
 ## 📚 Repository Structure
 ```text
 system-design/
-├── notes/                # Comprehensive cheat-sheets for REST, SQL, Caching & HLD
-├── practice/             # Hands-on API specifications, SQL queries & architecture tasks
+├── notes/                # Cheat-sheets: REST, SQL, Pooling/S3, Caching, Saga/Circuit Breaker & HLD
+├── practice/             # Hands-on API specifications, SQL schemas & architecture tasks
+├── project/              # Evolving Food Delivery Backend (Phase 2 Monolith -> Phase 3 Distributed)
 ├── lld-cpp/              # C++ implementations of SOLID design patterns and LRU Cache
 ├── System_Design_Roadmap.xlsx # Master tracking spreadsheet
 └── generate_readme.py    # Auto-generates README and animated SVG

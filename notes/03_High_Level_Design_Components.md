@@ -56,3 +56,22 @@ In any distributed network, you can only guarantee **2 out of 3**:
 * **P (Partition Tolerance)**: The system continues to operate despite network packet loss/partition.
 
 > **💡 Note**: Since network partitions are an inevitable physical reality of distributed systems, **you MUST choose P**. Therefore, your real-world architectural choice is always between **CP (Consistency)** vs **AP (Availability)**.
+
+---
+
+## 5. Distributed Architecture & Reliability Patterns
+
+1. **Modular Monolith vs. Microservices**:
+   * **Start with a Modular Monolith** (single deployable FastAPI/app process with strict internal module boundaries like `users/`, `orders/`, `payments/`).
+   * Split into **Microservices** only when teams/scaling profiles diverge—avoid premature distributed-network overhead, latency, and debugging pain.
+2. **gRPC vs. REST**:
+   * **REST (HTTP/JSON):** Human-readable, browser-friendly, ideal for public/external client APIs.
+   * **gRPC (HTTP/2 + Protocol Buffers):** Binary, strongly typed `.proto` contracts, streaming, 5x–10x smaller/faster payloads—ideal for **internal service-to-service** calls.
+3. **Reliability: Circuit Breaker & Backpressure**:
+   * **Circuit Breaker:** If a downstream payment or LLM service fails 5 times in 10s, **open the circuit** and fail fast immediately (e.g., return fallback) instead of piling up hanging threads across the whole backend; periodically probe (`half-open`) to recover.
+   * **Backpressure:** When queues/workers fill up faster than consumers can drain them, push back with `429 Too Many Requests` or bounded queue sizes so the server doesn't OOM crash.
+4. **Distributed Transactions: Saga & Transactional Outbox**:
+   * **Saga Pattern:** Across microservices (Order Service $\to$ Payment Service $\to$ Delivery Service), avoid brittle 2-Phase Commit. Instead run sequential local transactions; if step 3 fails, execute **compensating actions** (e.g., `refund_payment()`, `cancel_order()`).
+   * **Transactional Outbox:** Never do `db.commit()` followed by `kafka.publish()` in two separate steps (if the app crashes in between, DB updated but event was lost!). Write the event into an **`outbox` table inside the SAME DB transaction**, and have a relay worker publish it reliably to Kafka/RabbitMQ.
+5. **Distributed Locks (`Redis SET NX EX`)**:
+   * When multiple backend instances race to reserve the last concert seat or restaurant inventory item, use an atomic Redis lock (`SET lock:seat_42 uuid NX EX 10`)—and release it only if the UUID still matches (preventing one worker from deleting another's expired lock).
