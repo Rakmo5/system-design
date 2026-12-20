@@ -3,7 +3,7 @@
 Welcome to my personal **System Design & Distributed Systems** learning repository! This repo contains a comprehensive, 40-module structured path designed for SDE placement interviews, technical drives, and scalable backend architecture mastery.
 
 <p align="left">
-  <img src="https://img.shields.io/badge/System%20Design-10%20%2F%2040%20Completed-red?style=for-the-badge&logo=youtube" alt="Modules Completed">
+  <img src="https://img.shields.io/badge/System%20Design-11%20%2F%2040%20Completed-red?style=for-the-badge&logo=youtube" alt="Modules Completed">
   <img src="https://img.shields.io/badge/Track-SDE%20Placement-blue?style=for-the-badge" alt="Track">
   <img src="https://img.shields.io/badge/Focus-REST%20%7C%20SQL%20%7C%20HLD%20%7C%20LLD-orange?style=for-the-badge" alt="Focus">
 </p>
@@ -21,11 +21,11 @@ Track my interactive progress through the 5 phases of System Design below:
 | Phase | Modules Completed | Progress Percentage | Status |
 | :--- | :---: | :---: | :---: |
 | **Phase 1** | 8 / 8 | 100.0% | 🏆 Completed |
-| **Phase 2** | 2 / 10 | 20.0% | 🟢 Active |
+| **Phase 2** | 3 / 10 | 30.0% | 🟢 Active |
 | **Phase 3** | 0 / 10 | 0.0% | ⚪ Not Started |
 | **Phase 4** | 0 / 6 | 0.0% | ⚪ Not Started |
 | **Phase 5** | 0 / 6 | 0.0% | ⚪ Not Started |
-| **TOTAL** | **10 / 40** | **25.0%** | **🧠 Engineering Grind** |
+| **TOTAL** | **11 / 40** | **27.5%** | **🧠 Engineering Grind** |
 
 > 📱 **1-Tap Interactive Mobile Checklist**: You can directly tap & check off completed lessons on your phone here:  
 > 👉 [**Open Interactive Checkbox Issue #1**](https://github.com/Rakmo5/system-design/issues/1)
@@ -36,16 +36,16 @@ Track my interactive progress through the 5 phases of System Design below:
 
 > **📱 Mobile Dashboard**: Watch your current video lesson and review the key concept flashcards straight from your phone!
 
-### **Lesson #11: [Transaction Isolation Levels & Concurrency Anomalies](https://www.youtube.com/watch?v=pomxJOFVcQs)**
-* **Phase:** `Phase 2` | **Category:** `Databases`
-* **Core Concepts:** `Dirty Reads, Non-repeatable Reads, Phantom Reads. Read Committed vs Repeatable Read vs Serializable`
+### **Lesson #12: [Database Indexing Deep Dive (How B+ Trees Work)](https://www.youtube.com/watch?v=fsG1XaZEa78)**
+* **Phase:** `Phase 2` | **Category:** `Database Performance`
+* **Core Concepts:** `How B+ Trees organize data on disk, Clustered Index (Primary Key) vs Non-Clustered (Secondary) Index`
 
 #### 🎥 Video Resources
-* ▶️ **Primary Video Resource:** [Watch Lesson #11 Video](https://www.youtube.com/watch?v=pomxJOFVcQs)
-* 💡 **Supplementary Visual Guide:** [Watch Supplementary Deep-Dive](https://www.youtube.com/watch?v=t5hsV9lC1rU)
+* ▶️ **Primary Video Resource:** [Watch Lesson #12 Video](https://www.youtube.com/watch?v=fsG1XaZEa78)
+* 💡 **Supplementary Visual Guide:** [Watch Supplementary Deep-Dive](https://www.youtube.com/watch?v=KcApkM5WYGw)
 
 #### 🛠️ Hands-On Practice Task
-> **Assignment:** Simulate two concurrent banking transactions and show which isolation level prevents double spending
+> **Assignment:** Given a query with WHERE user_id = ? AND status = 'ACTIVE' ORDER BY created_at, design the composite index
 
 ---
 
@@ -84,14 +84,14 @@ system-design/
 </details>
 
 <details>
-<summary><b>💾 Phase 2: Database Deep-Dive (SQL vs NoSQL & Indexing) (Lessons 9–18) (2/10 Completed)</b></summary>
+<summary><b>💾 Phase 2: Database Deep-Dive (SQL vs NoSQL & Indexing) (Lessons 9–18) (3/10 Completed)</b></summary>
 <br>
 
 | No. | Module Name | Key Concepts | Video Link | Practice Task | Checkbox Status |
 | :---: | :--- | :--- | :---: | :--- | :---: |
 | 9 | Relational Databases (SQL / RDBMS) Architecture | `PostgreSQL/MySQL storage engines, Tables, Foreign Keys, Schema integrity constraints` | [Watch Video](https://www.youtube.com/watch?v=zsjvFFKOm3c) | Design a normalized relational schema for a Food Delivery App (Users, Restaurants, Orders) | `[x]` ✅ Completed |
 | 10 | ACID Properties in Relational Databases | `Atomicity, Consistency, Isolation, Durability with banking money transfer transactions` | [Watch Video](https://www.youtube.com/watch?v=-GS0OxFJsYQ) | Explain how Write-Ahead Logging (WAL) guarantees Durability even if the power fails | `[x]` ✅ Completed |
-| 11 | Transaction Isolation Levels & Concurrency Anomalies | `Dirty Reads, Non-repeatable Reads, Phantom Reads. Read Committed vs Repeatable Read vs Serializable` | [Watch Video](https://www.youtube.com/watch?v=pomxJOFVcQs) | Simulate two concurrent banking transactions and show which isolation level prevents double spending | `[ ]` ⚪ Not Started |
+| 11 | Transaction Isolation Levels & Concurrency Anomalies | `Dirty Reads, Non-repeatable Reads, Phantom Reads. Read Committed vs Repeatable Read vs Serializable` | [Watch Video](https://www.youtube.com/watch?v=pomxJOFVcQs) | Simulate two concurrent banking transactions and show which isolation level prevents double spending | `[x]` ✅ Completed |
 | 12 | Database Indexing Deep Dive (How B+ Trees Work) | `How B+ Trees organize data on disk, Clustered Index (Primary Key) vs Non-Clustered (Secondary) Index` | [Watch Video](https://www.youtube.com/watch?v=fsG1XaZEa78) | Given a query with WHERE user_id = ? AND status = 'ACTIVE' ORDER BY created_at, design the composite index | `[ ]` ⚪ Not Started |
 | 13 | Indexing Trade-offs & Query Optimization (EXPLAIN Plans) | `Why indexing speeds up SELECT queries but slows down INSERT/UPDATE/DELETE. Reading EXPLAIN query plans` | [Watch Video](https://www.youtube.com/watch?v=OhJ3xcjtpis) | Analyze a slow SQL query and explain why adding too many indexes degrades write throughput | `[ ]` ⚪ Not Started |
 | 14 | Database Normalization (1NF to BCNF) vs Denormalization | `Eliminating data redundancy vs intentionally denormalizing data to eliminate expensive JOINs on reads` | [Watch Video](https://www.youtube.com/watch?v=5GDTIUVlHB8) | Demonstrate when you would denormalize a Comment Count column in a high-traffic Social Media post table | `[ ]` ⚪ Not Started |
