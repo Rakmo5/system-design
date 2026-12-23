@@ -32,6 +32,7 @@ T2: UPDATE users SET wallet_balance = 600 - 500; COMMIT;  <-- OVERWRITES T1!
 ```
 1. **Why does PostgreSQL's default `Read Committed` still allow this double-spend bug if you compute `600 - 500` in Python?** *(2–3 sentences)*
    > for efficiency purpose , Postgress make sure no dirty read happens , but non readble and phantom reads are to be avoided at application or code layer
+   > Lost update happen as both T1 and T2 are reading commited value 600 , but one will update teh value blindly causing lost record
 2. **Name TWO concrete ways to prevent this double-spend in PostgreSQL (`Isolation` / `Row Locking`).** *(Hint: `SELECT ... FOR UPDATE` or `Serializable` / atomic `UPDATE ... WHERE wallet_balance >= 500`)*
    > 1st is serialization , its like no parallel exectuion is allowed so 2nd transaction will notice the updated value and wont allow 
    > then their is also locking ( X-lock) , if the TX1 is using resource TX2 cannot read it so thus this double spending is prevented (S lock i dont think we can use for this case as if the read permision is allowed to TX2 than it will think that their are 600 rs in account)
