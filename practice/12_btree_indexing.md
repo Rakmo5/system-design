@@ -9,10 +9,11 @@
 
 ### 1. B+ Tree & Index Types (2–3 Sentences Each)
 1. **Why do databases use B+ Trees instead of a plain sorted array or Binary Search Tree (BST) on disk?** *(Hint: disk I/O pages, branching factor, tree height $O(\log N)$, and range queries via leaf linked list.)*
-   > B+ trees keep the data sorted and provinde faster search with faster insert and delete , but arrays are bad at deleting and inseritng from/in middle
+   > B+ trees keep the data sorted and provinde faster search with faster insert and delete , and also b+ tree can pack hundreds of key per disk page , this reduces the total hops drastically, but arrays are bad at deleting and inseritng from/in middle
 
 2. **Clustered Index vs. Non-Clustered (Secondary) Index:** What is the physical difference, and why can a table have only **one** Clustered Index?
    > Because every insert , update and delete must update the primary table and all the indexes in B+ treeson disk which takes lots of time and degrade the throughput
+   >the actual rows on the disk are physically sorted in the indexes order , because bytes on the disk can have only one clustered index 
 
 ---
 
@@ -28,7 +29,7 @@ LIMIT 10;
 
 1. **In what exact column order should you create the composite B+ Tree index?**  
    *(Pick one and explain why: `(created_at, status, user_id)` vs `(user_id, status, created_at)`)*
-   > user id is anyway primary keey , so i think it already has some mechanism of indexing , status can be only few categories so i eliminate it as well  , i will create indexing at creates_at
+   > i will use the composite index user_id, status . created_at DESC
 
 2. **Leftmost Prefix Rule:** If you created `CREATE INDEX idx_orders_lookup ON orders (user_id, status, created_at DESC);`, which of these two queries **can** still use that index and which **cannot**?
    * Query A: `WHERE user_id = 42` 
