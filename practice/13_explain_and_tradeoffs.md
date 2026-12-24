@@ -1,6 +1,7 @@
 # System Design Lesson #13: Indexing Trade-offs & `EXPLAIN` Query Plans
 
-* **Primary Video:** [Why Indexing Speeds Up SELECTs & Slows Down Writes / EXPLAIN Plans](https://www.youtube.com/watch?v=OhJ3xcjtpis)
+* **Primary Video (PostgreSQL `EXPLAIN`):** [What Is a Database Index? Seq Scan vs Index Scan on 200,000 Rows (PostgreSQL EXPLAIN)](https://www.youtube.com/watch?v=L6AIfcLvlGo)
+* **Write Trade-Offs (10 mins):** [Database Indexing Explained in 10 Minutes!](https://www.youtube.com/watch?v=7YUcbU622wc)
 * **Reference Notes:** `notes/02_Databases_SQL_NoSQL_ACID.md` (Section 3)
 
 ---

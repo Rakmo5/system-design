@@ -36,13 +36,13 @@ Track my interactive progress through the 5 phases of System Design below:
 
 > **📱 Mobile Dashboard**: Watch your current video lesson and review the key concept flashcards straight from your phone!
 
-### **Lesson #13: [Indexing Trade-offs & Query Optimization (EXPLAIN Plans)](https://www.youtube.com/watch?v=OhJ3xcjtpis)**
+### **Lesson #13: [Indexing Trade-offs & Query Optimization (EXPLAIN Plans)](https://www.youtube.com/watch?v=L6AIfcLvlGo)**
 * **Phase:** `Phase 2` | **Category:** `Database Performance`
 * **Core Concepts:** `Why indexing speeds up SELECT queries but slows down INSERT/UPDATE/DELETE. Reading EXPLAIN query plans`
 
 #### 🎥 Video Resources
-* ▶️ **Primary Video Resource:** [Watch Lesson #13 Video](https://www.youtube.com/watch?v=OhJ3xcjtpis)
-* 💡 **Supplementary Visual Guide:** [Watch Supplementary Deep-Dive](https://www.youtube.com/watch?v=1nENigGr-a0)
+* ▶️ **Primary Video Resource:** [Watch Lesson #13 Video](https://www.youtube.com/watch?v=L6AIfcLvlGo)
+* 💡 **Supplementary Visual Guide:** [Watch Supplementary Deep-Dive](https://www.youtube.com/watch?v=7YUcbU622wc)
 
 #### 🛠️ Hands-On Practice Task
 > **Assignment:** Analyze a slow SQL query and explain why adding too many indexes degrades write throughput
@@ -93,7 +93,7 @@ system-design/
 | 10 | ACID Properties in Relational Databases | `Atomicity, Consistency, Isolation, Durability with banking money transfer transactions` | [Watch Video](https://www.youtube.com/watch?v=-GS0OxFJsYQ) | Explain how Write-Ahead Logging (WAL) guarantees Durability even if the power fails | `[x]` ✅ Completed |
 | 11 | Transaction Isolation Levels & Concurrency Anomalies | `Dirty Reads, Non-repeatable Reads, Phantom Reads. Read Committed vs Repeatable Read vs Serializable` | [Watch Video](https://www.youtube.com/watch?v=pomxJOFVcQs) | Simulate two concurrent banking transactions and show which isolation level prevents double spending | `[x]` ✅ Completed |
 | 12 | Database Indexing Deep Dive (How B+ Trees Work) | `How B+ Trees organize data on disk, Clustered Index (Primary Key) vs Non-Clustered (Secondary) Index` | [Watch Video](https://www.youtube.com/watch?v=fsG1XaZEa78) | Given a query with WHERE user_id = ? AND status = 'ACTIVE' ORDER BY created_at, design the composite index | `[x]` ✅ Completed |
-| 13 | Indexing Trade-offs & Query Optimization (EXPLAIN Plans) | `Why indexing speeds up SELECT queries but slows down INSERT/UPDATE/DELETE. Reading EXPLAIN query plans` | [Watch Video](https://www.youtube.com/watch?v=OhJ3xcjtpis) | Analyze a slow SQL query and explain why adding too many indexes degrades write throughput | `[ ]` ⚪ Not Started |
+| 13 | Indexing Trade-offs & Query Optimization (EXPLAIN Plans) | `Why indexing speeds up SELECT queries but slows down INSERT/UPDATE/DELETE. Reading EXPLAIN query plans` | [Watch Video](https://www.youtube.com/watch?v=L6AIfcLvlGo) | Analyze a slow SQL query and explain why adding too many indexes degrades write throughput | `[ ]` ⚪ Not Started |
 | 14 | Database Normalization (1NF to BCNF) vs Denormalization | `Eliminating data redundancy vs intentionally denormalizing data to eliminate expensive JOINs on reads` | [Watch Video](https://www.youtube.com/watch?v=5GDTIUVlHB8) | Demonstrate when you would denormalize a Comment Count column in a high-traffic Social Media post table | `[ ]` ⚪ Not Started |
 | 15 | Introduction to NoSQL: Document, Key-Value, Columnar & Graph | `MongoDB (Document), Redis (Key-Value), Cassandra (Column-family), Neo4j (Graph). When to choose SQL vs NoSQL` | [Watch Video](https://www.youtube.com/watch?v=0buKQHokLK8) | Build a decision matrix comparing SQL vs MongoDB vs Redis vs Cassandra across 5 dimensions | `[ ]` ⚪ Not Started |
 | 16 | Database Replication: Read Replicas & Master-Slave Sync | `Leader-Follower architecture, Synchronous vs Asynchronous replication, Handling Replication Lag` | [Watch Video](https://www.youtube.com/watch?v=bI8Ry6GhMSE) | Explain how to solve the 'Read-Your-Own-Writes' consistency problem when using read replicas | `[ ]` ⚪ Not Started |
