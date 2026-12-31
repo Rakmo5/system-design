@@ -6,20 +6,22 @@ Instead of building 6 disconnected mini-projects, you will build **ONE real back
 
 ---
 
-## Milestone 1: Database-Backed Modular Monolith *(End of SD Phase 2 — After Lesson #18)*
-**Stack:** Python, FastAPI, SQLite/PostgreSQL, Raw SQL / SQLAlchemy
+## Milestone 1: Polyglot Database-Backed Modular Monolith *(End of SD Phase 2 — After Lesson #18)*
+**Stack:** Python, FastAPI, SQLite/PostgreSQL (SQL via Raw SQL / SQLAlchemy) + Document NoSQL (MongoDB / `mongomock`)
 
-* **Blueprint:** Start directly from your Lesson #9 schema (`practice/09_rdbms_schema.md`: `users`, `restaurants`, `menu_items`, `orders`, `order_items`).
-* **Core Features to Build:**
+* **Why Both SQL & NoSQL (Polyglot Persistence):** Use each database for what it does best—**SQL** for strict ACID money/order relationships, and **Document NoSQL** for flexible, varying per-item schemas.
+* **SQL Core (`users`, `restaurants`, `menu_items`, `orders`, `order_items` from Lesson #9):**
   1. Normalized tables with `PK`, `FK`, `CHECK`, and `unit_price_at_order` price snapshot.
   2. Composite B-Tree indexes for common queries (`orders` by `user_id, created_at DESC`) verified with `EXPLAIN`.
   3. **ACID Checkout Transaction:** Atomically verify menu availability, compute order total, insert `orders` + `order_items`, and commit/rollback together.
   4. **Connection Pooling:** Configure bounded SQLAlchemy pool size (`pool_size`, `max_overflow`).
+* **NoSQL Core (Document Store — `dish_customizations` & `reviews`):**
+  5. **Flexible Schema Documents:** Store per-cuisine customization trees (e.g., Pizza `crust`/`toppings`, Biryani `spice_level`/`portion`) and nested user reviews/photos in Document NoSQL linked by `restaurant_id` / `menu_item_id`, plus an API endpoint combining SQL + NoSQL data in one response.
 
 ---
 
 ## Milestone 2: Scalable Distributed Upgrade *(End of SD Phase 3 — After Lesson #28)*
-**Stack Upgrade:** + Redis + Background Queue Worker (RabbitMQ / Redis Queue)
+**Stack Upgrade:** + Key-Value NoSQL (Redis) + Background Queue Worker (RabbitMQ / Redis Queue)
 
 * **Upgrades Applied to the Exact Same Codebase:**
   1. **Cache-Aside Menu Read (`Redis`):** Cache restaurant menus (`TTL + jitter` to prevent Cache Avalanche!).
