@@ -18,9 +18,9 @@ Compare **PostgreSQL (SQL)**, **MongoDB (Document)**, **Redis (Key-Value)**, and
 | :--- | :--- | :--- | :--- | :--- |
 | **Data Model** | *(e.g. Strict tables + rows)* | Collection of json documents which are fast accessed by B+tree| Key value (hash to actual data) | coloumn type db , key and value no relations |
 | **Primary Strength** | Structures , tables and joins (ACID)| Access and management of documents | Cache the data in ram for fast access| Fast writes|
-| **Typical Latency / Storage** |disk | disk+  tree (some tyoe of key they use for fast search)| memory| distributed|
+| **Typical Latency / Storage** |disk | disk+  B+tree (1-10ms)(some type of key they use for fast search)| memory(<1ms)| disk(1-5ms)|
 | **Scaling Model (Vertical vs Horizontal Sharding)** (nosql are both hori and ver scalable) | vertical| horizontal | Faster access , so probably horizontal and vertical| horizaontal 
-| **When NOT to use it** | when data structure is not that clear and defined (when we have highly structured data and need to perform join operation) | when need to manage cache data  (when we need to manage clusters of documents) | for the disk data optimization (only use in memory layer) | when need frequent read over frequent write|
+| **When NOT to use it** | when data structure is not that clear and defined (when we have highly structured data and need to perform join operation) | when need to manage cache data  (when we need to manage clusters of documents) | for the disk data optimization (only use in memory layer) | when need frequent update /delete|
 
 ---
 
